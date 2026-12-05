@@ -2,8 +2,8 @@ package kozhissery;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Random;
 import java.util.List;
+import java.util.Random;
 
 public class Maze {
     private int x;
@@ -79,25 +79,73 @@ public class Maze {
     }
 
     private void makeMaze() {
-        int startX = 0;
+        int startX = 1;
         int startY = rand.nextInt(this.y);
 
         this.maze[startX][startY] = 'S';
 
-        int endX = this.x - 1;
+        int endX = this.x - 2;
         int endY = rand.nextInt(this.y);
 
         this.maze[endX][endY] = 'F';
 
-        int area = this.x * this.y;
         List<Coordinate> visitedCoordinates = new ArrayList<>();
 
         visitedCoordinates.add(new Coordinate(startX, startY));
+        visitedCoordinates.add(new Coordinate(endX, endY));
 
+        int routeStartX = rand.nextInt(this.x);
+        int routeStartY = rand.nextInt(this.y);
+
+        Coordinate startingCoordinate = new Coordinate(routeStartX, routeStartY);
+
+        makeRoute(visitedCoordinates, startingCoordinate);
     }
 
-    private makeRoute(){
-        if()
+    private void makeRoute(List<Coordinate> visitedCoordinates, Coordinate currentPos) {
+        if (visitedCoordinates.size() < (this.x - 1) / 2 * (this.y - 1) / 2) {
+            visitedCoordinates.add(currentPos);
+
+            List<Coordinate> neighbors = new ArrayList<>();
+            Coordinate toCheck = new Coordinate(currentPos.xPos() + 2, currentPos.yPos());
+
+            if (currentPos.xPos() + 2 <= this.x - 1 && !visitedCoordinates.contains(toCheck)) {
+                neighbors.add(toCheck);
+            }
+            toCheck = new Coordinate(currentPos.xPos() - 2, currentPos.yPos());
+            if (currentPos.xPos() - 2 >= 0 && !visitedCoordinates.contains(toCheck)) {
+                neighbors.add(toCheck);
+            }
+            toCheck = new Coordinate(currentPos.xPos(), currentPos.yPos() - 2);
+            if (currentPos.yPos() - 2 >= 0 && !visitedCoordinates.contains(toCheck)) {
+                neighbors.add(toCheck);
+            }
+            toCheck = new Coordinate(currentPos.xPos(), currentPos.yPos() + 2);
+            if (currentPos.yPos() + 2 <= this.y - 1 && !visitedCoordinates.contains(toCheck)) {
+                neighbors.add(toCheck);
+            }
+
+            if (neighbors.size() == 0) {
+
+            }
+
+            Coordinate randNeighbor = neighbors.get(rand.nextInt(neighbors.size()));
+            if (randNeighbor.xPos() == currentPos.xPos()) {
+                if (randNeighbor.yPos() > currentPos.yPos()) {
+                    this.maze[currentPos.xPos()][currentPos.yPos() + 1] = ' ';
+                } else {
+                    this.maze[currentPos.xPos()][currentPos.yPos() - 1] = ' ';
+                }
+            } else {
+                if (randNeighbor.xPos() > currentPos.xPos()) {
+                    this.maze[currentPos.xPos() + 1][currentPos.yPos()] = ' ';
+                } else {
+                    this.maze[currentPos.xPos() - 1][currentPos.yPos()] = ' ';
+                }
+            }
+
+            makeRoute(visitedCoordinates, randNeighbor);
+        }
     }
 
     @Override
