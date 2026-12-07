@@ -4,7 +4,7 @@ A Java console application that randomly generates a maze and solves it using de
 
 ## Motivation
 
-I wanted to continue learning Java and applying it through algorithm-heavy projects rather than ui-heavy projects. Also, I wanted to try dfs myself.
+I wanted to continue learning Java and applying it through algorithm-heavy projects rather than ui-heavy projects. Also, I wanted to try dfs and similar algorithms myself, so this project was the perfect way to do so. 
 
 ## Requirements
 
