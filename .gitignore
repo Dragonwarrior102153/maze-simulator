@@ -1,0 +1,22 @@
+# Maven
+target/
+.mvn/
+
+# Compiled Java and packaged distributions
+*.class
+*.jar
+*.war
+*.ear
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
