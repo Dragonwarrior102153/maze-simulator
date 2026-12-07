@@ -22,6 +22,10 @@ public class DFS {
         dfsAlgorithm(visitedCoordinates, start);
     }
 
+    private boolean validateCell(String cell) {
+        return cell.equals("  ") || cell.equals(" F");
+    }
+
     private void dfsAlgorithm(List<Coordinate> visitedCoordinates, Coordinate currentPos) {
         if (!this.endFound) {
             visitedCoordinates.add(currentPos);
@@ -40,25 +44,15 @@ public class DFS {
 
             List<Coordinate> neighbors = new ArrayList<>();
 
-            Coordinate toCheck = new Coordinate(xPos + 1, yPos);
-            String cell = this.maze.getMaze()[xPos + 1][yPos];
-            if ((cell.equals("  ") || cell.equals(" F")) && !visitedCoordinates.contains(toCheck)) {
-                neighbors.add(new Coordinate(xPos + 1, yPos));
-            }
-            cell = this.maze.getMaze()[xPos - 1][yPos];
-            toCheck = new Coordinate(xPos - 1, yPos);
-            if ((cell.equals("  ") || cell.equals(" F")) && !visitedCoordinates.contains(toCheck)) {
-                neighbors.add(new Coordinate(xPos - 1, yPos));
-            }
-            toCheck = new Coordinate(xPos, yPos - 1);
-            cell = this.maze.getMaze()[xPos][yPos - 1];
-            if ((cell.equals("  ") || cell.equals(" F")) && !visitedCoordinates.contains(toCheck)) {
-                neighbors.add(new Coordinate(xPos, yPos - 1));
-            }
-            toCheck = new Coordinate(xPos, yPos + 1);
-            cell = this.maze.getMaze()[xPos][yPos + 1];
-            if ((cell.equals("  ") || cell.equals(" F")) && !visitedCoordinates.contains(toCheck)) {
-                neighbors.add(new Coordinate(xPos, yPos + 1));
+            Coordinate toCheck;
+            String cell;
+            int[][] neighboringDistance = new int[][] { { 1, 0 }, { 0, 1 }, { -1, 0 }, { 0, -1 } };
+            for (int i = 0; i < 4; i++) {
+                toCheck = new Coordinate(xPos + neighboringDistance[i][0], yPos + neighboringDistance[i][1]);
+                cell = this.maze.getMaze()[xPos + neighboringDistance[i][0]][yPos + neighboringDistance[i][1]];
+                if (validateCell(cell)) {
+                    neighbors.add(toCheck);
+                }
             }
 
             if (neighbors.isEmpty()) {
