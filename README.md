@@ -27,3 +27,8 @@ java -cp target/classes kozhissery.Main
 - run ./MazeSimulator
 
 The program first prints the generated maze, then displays its DFS solution path.
+
+<img width="287" height="322" alt="image" src="https://github.com/user-attachments/assets/017b2e1a-3165-4fba-a135-7de9f5a20e99" />
+
+<img width="271" height="318" alt="image" src="https://github.com/user-attachments/assets/87b352ea-5643-4be5-86c9-ff48b469737e" />
+
